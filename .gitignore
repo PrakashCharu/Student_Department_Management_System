@@ -1,0 +1,21 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment secrets
+.env
+**/.env
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Django generated files
+db.sqlite3
+
+# Editor settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
