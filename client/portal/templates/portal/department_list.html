@@ -1,0 +1,163 @@
+
+{% extends 'portal/base.html' %}
+{% load static %}
+
+{% block title %}Departments | Student Management System{% endblock %}
+
+{% block page_heading %}Department Management{% endblock %}
+
+{% block content %}
+
+<div class="department-page">
+
+    <!-- Page Heading -->
+    <section class="department-heading">
+        <div>
+            <span class="section-label">ACADEMIC MANAGEMENT</span>
+            <h2>Departments</h2>
+            <p>
+                Manage your institution's departments, view department
+                details and monitor student distribution.
+            </p>
+        </div>
+
+        <div class="department-heading-icon">
+            <span>▤</span>
+        </div>
+    </section>
+
+
+    <!-- Department Statistics Introduction -->
+    
+<section class="department-section-heading">
+    <div>
+        <h3>All Departments</h3>
+        <p>Search and manage your department records.</p>
+    </div>
+
+    <button
+        type="button"
+        id="add-department-button"
+        class="add-department-button"
+    >
+        <span>+</span>
+        Add Department
+    </button>
+</section>
+
+
+    <!-- Search and Filter Panel -->
+    <section class="department-filter-panel">
+
+        <div class="filter-field search-field">
+            <label for="department-search">Search departments</label>
+
+            <div class="search-input-wrapper">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="department-search"
+                    placeholder="Enter department name or code..."
+                >
+            </div>
+        </div>
+
+
+        <div class="filter-field">
+            <label for="department-status">Department status</label>
+
+            <div class="select-wrapper">
+                <select id="department-status">
+                    <option value="">All Departments</option>
+                    <option value="true">Active Departments</option>
+                    <option value="false">Inactive Departments</option>
+                </select>
+            </div>
+        </div>
+
+
+        <div class="filter-actions">
+            <button
+                type="button"
+                id="search-departments"
+                class="primary-button"
+            >
+                <span>⌕</span>
+                Search
+            </button>
+
+            <button
+                type="button"
+                id="reset-departments"
+                class="reset-button"
+            >
+                Reset
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- Results Information -->
+    <div class="department-results-header">
+        <div>
+            <h3>Department Directory</h3>
+            <p>Registered departments and their information</p>
+        </div>
+
+        <span class="directory-label">LIVE RECORDS</span>
+    </div>
+
+
+    <!-- Loading, Empty and Error Messages -->
+    <div id="department-message" class="message">
+        Loading departments...
+    </div>
+
+
+    <!-- Department Table -->
+    <section class="table-container department-table-container">
+
+        <table class="department-table">
+
+            <thead>
+                <tr>
+                    <th>DEPARTMENT CODE</th>
+                    <th>DEPARTMENT NAME</th>
+                    <th>HEAD OF DEPARTMENT</th>
+                    <th>EMAIL ADDRESS</th>
+                    <th>CONTACT NUMBER</th>
+                    <th>STUDENTS</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+
+            <tbody id="department-table-body">
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <footer class="department-footer">
+        <span>Student & Department Management System</span>
+        <span>Department Directory</span>
+    </footer>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+    const API_BASE_URL = "{{ api_base_url|escapejs }}";
+</script>
+
+<script src="{% static 'js/departments.js' %}"></script>
+
+{% endblock %}

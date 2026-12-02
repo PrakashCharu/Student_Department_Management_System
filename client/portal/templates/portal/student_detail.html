@@ -1,0 +1,116 @@
+
+{% extends 'portal/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Student Profile</h1>
+        <p>View complete personal and academic information.</p>
+    </div>
+
+    <button id="back-to-students" class="secondary-button">
+        ← Back to Students
+    </button>
+</div>
+
+<div class="student-profile-container">
+
+    <div class="student-profile-header">
+        <div class="student-avatar" id="student-avatar">S</div>
+
+        <div class="student-profile-title">
+            <h2 id="profile-name">Loading student...</h2>
+            <p id="profile-roll-number">Roll Number: —</p>
+        </div>
+
+        <span id="profile-status" class="status-badge">Loading...</span>
+    </div>
+
+    <div class="profile-section">
+        <h3>Personal Information</h3>
+
+        <div class="profile-grid">
+            <div class="profile-item">
+                <span>First Name</span>
+                <strong id="profile-first-name">—</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Last Name</span>
+                <strong id="profile-last-name">—</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Email Address</span>
+                <strong id="profile-email">—</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Phone Number</span>
+                <strong id="profile-phone">—</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Date of Birth</span>
+                <strong id="profile-dob">—</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Gender</span>
+                <strong id="profile-gender">—</strong>
+            </div>
+
+            <div class="profile-item full-width">
+                <span>Address</span>
+                <strong id="profile-address">—</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h3>Academic Information</h3>
+
+        <div class="profile-grid">
+            <div class="profile-item">
+                <span>Department</span>
+                <strong id="profile-department">—</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Course</span>
+                <strong id="profile-course">—</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Admission Date</span>
+                <strong id="profile-admission-date">—</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Percentage</span>
+                <strong id="profile-percentage">—</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-actions">
+        <button id="edit-student-button" class="primary-button">
+            Edit Student
+        </button>
+    </div>
+
+    <p id="student-detail-message"></p>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const API_BASE_URL = "{{ api_base_url|escapejs }}";
+    const STUDENT_ID = "{{ student_id|escapejs }}";
+</script>
+<script src="{% static 'js/student_detail.js' %}"></script>
+{% endblock %}

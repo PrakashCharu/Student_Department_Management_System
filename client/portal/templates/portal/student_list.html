@@ -1,0 +1,102 @@
+
+{% extends 'portal/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Student Management</h1>
+        <p>Manage student records, academic information and department assignments.</p>
+    </div>
+
+    <button id="add-student-button" class="primary-button">
+        + Add New Student
+    </button>
+</div>
+
+<div class="filter-container">
+
+    <div class="filter-group">
+        <label for="student-search">Search Students</label>
+        <input
+            type="text"
+            id="student-search"
+            placeholder="Search by name or roll number..."
+        >
+    </div>
+
+    <div class="filter-group">
+        <label for="student-department">Department</label>
+        <select id="student-department">
+            <option value="">All Departments</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="student-status">Student Status</label>
+        <select id="student-status">
+            <option value="">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Graduated">Graduated</option>
+        </select>
+    </div>
+
+    <div class="filter-actions">
+        <button id="search-students" class="primary-button">
+            Search
+        </button>
+
+        <button id="reset-students" class="secondary-button">
+            Reset
+        </button>
+    </div>
+
+</div>
+
+<div class="table-container">
+
+    <div class="table-heading">
+        <h2>Student Records</h2>
+        <p>View and manage all registered students.</p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Course</th>
+                    <th>Percentage</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="student-table-body">
+                <tr>
+                    <td colspan="9">Loading students...</td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+    <p id="student-message"></p>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const API_BASE_URL = "{{ api_base_url|escapejs }}";
+</script>
+<script src="{% static 'js/students.js' %}"></script>
+{% endblock %}

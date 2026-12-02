@@ -1,0 +1,49 @@
+
+{% extends 'portal/base.html' %}
+
+{% block title %}Dashboard | Student Management System{% endblock %}
+
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <h2>Overview</h2>
+    <p>Welcome to the Student and Department Management System.</p>
+</section>
+
+<section class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <p id="total-students">Loading...</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Departments</h3>
+        <p id="total-departments">Loading...</p>
+    </div>
+
+    <div class="card">
+        <h3>Active Students</h3>
+        <p id="active-students">Loading...</p>
+    </div>
+
+    <div class="card">
+        <h3>Graduated Students</h3>
+        <p id="graduated-students">Loading...</p>
+    </div>
+
+</section>
+
+<p id="dashboard-message">Loading dashboard information...</p>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const API_BASE_URL = "{{ api_base_url|escapejs }}";
+</script>
+{% load static %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

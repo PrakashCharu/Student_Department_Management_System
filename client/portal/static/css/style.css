@@ -1,0 +1,2079 @@
+
+/* =========================================================
+   STUDENT & DEPARTMENT MANAGEMENT SYSTEM
+   PREMIUM SAAS DESIGN SYSTEM
+   Theme: Midnight Navy + Royal Blue + Soft Slate
+========================================================= */
+
+/* =========================================================
+   1. GLOBAL DESIGN SYSTEM
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #101c36;
+    --navy-light: #192b4d;
+    --primary: #3563d9;
+    --primary-dark: #254db5;
+    --primary-light: #edf3ff;
+
+    --background: #f4f6fb;
+    --surface: #ffffff;
+    --surface-soft: #f8faff;
+
+    --text-primary: #192943;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    --border: #e5eaf2;
+    --border-dark: #d5deeb;
+
+    --success: #16845c;
+    --success-bg: #e8f7ef;
+
+    --danger: #d04452;
+    --danger-bg: #fff0f1;
+
+    --warning: #b7791f;
+    --warning-bg: #fff7e8;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 17px;
+    --radius-xl: 22px;
+
+    --shadow-sm: 0 2px 8px rgba(20, 37, 68, 0.04);
+    --shadow-md: 0 8px 24px rgba(20, 37, 68, 0.06);
+    --shadow-lg: 0 16px 40px rgba(20, 37, 68, 0.09);
+
+    --transition: all 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    transition: var(--transition);
+}
+
+::selection {
+    background: #dbe7ff;
+    color: var(--navy);
+}
+
+
+/* =========================================================
+   2. MAIN APPLICATION LAYOUT
+========================================================= */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--background);
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        180deg,
+        #101c36 0%,
+        #152748 100%
+    );
+
+    color: white;
+    padding: 27px 19px;
+
+    position: relative;
+    z-index: 5;
+}
+
+.brand {
+    padding: 5px 11px 27px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.brand h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.brand p {
+    color: #9eb2d4;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 29px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #b9c8df;
+    text-decoration: none;
+
+    padding: 13px 15px;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.sidebar-nav a:hover {
+    color: white;
+    background: rgba(255,255,255,0.08);
+    transform: translateX(3px);
+}
+
+.sidebar-nav a.active {
+    color: white;
+    background: linear-gradient(
+        120deg,
+        #3563d9,
+        #4778e8
+    );
+    border-color: rgba(255,255,255,0.12);
+    box-shadow: 0 5px 15px rgba(53,99,217,0.25);
+}
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 82px;
+    padding: 17px 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.topbar h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+}
+
+.topbar span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.page-content {
+    width: 100%;
+    max-width: 1600px;
+    padding: 36px 40px;
+    margin: 0 auto;
+}
+
+.page-intro {
+    margin-bottom: 28px;
+}
+
+.page-intro h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.page-intro p {
+    color: var(--text-secondary);
+    margin-top: 7px;
+}
+
+
+/* =========================================================
+   3. DASHBOARD CARDS
+========================================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 21px;
+}
+
+.card {
+    background: var(--surface);
+    padding: 26px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: #d3def3;
+}
+
+.card h3 {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 16px;
+}
+
+.card p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+#dashboard-message {
+    margin-top: 25px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   4. COMMON PAGE HEADINGS
+========================================================= */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 35px 38px;
+    margin: 5px 0 30px;
+
+    background: linear-gradient(
+        115deg,
+        #101c36 0%,
+        #1b3565 55%,
+        #315cba 100%
+    );
+
+    border-radius: var(--radius-xl);
+    box-shadow: 0 12px 30px rgba(23,43,82,0.15);
+}
+
+.page-heading::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 50%;
+    right: -70px;
+    top: -130px;
+
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,0.035),
+        0 0 0 75px rgba(255,255,255,0.025);
+
+    pointer-events: none;
+}
+
+.page-heading h1 {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 0 8px;
+}
+
+.page-heading p,
+.page-heading .page-subtitle {
+    position: relative;
+    z-index: 1;
+    color: #c6d7f5;
+    font-size: 14px;
+    margin: 0;
+}
+
+.breadcrumb {
+    position: relative;
+    z-index: 1;
+    color: #a9c3f2;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   5. COMMON BUTTON SYSTEM
+========================================================= */
+
+.primary-button,
+.save-department-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    min-height: 47px;
+    padding: 0 23px;
+
+    background: linear-gradient(
+        120deg,
+        #3563d9,
+        #4779e9
+    );
+
+    color: #ffffff;
+    border: 1px solid #3563d9;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    box-shadow: 0 5px 13px rgba(53,99,217,0.20);
+    transition: var(--transition);
+}
+
+.primary-button:hover,
+.save-department-button:hover {
+    background: linear-gradient(
+        120deg,
+        #254db5,
+        #3563d9
+    );
+
+    box-shadow: 0 8px 19px rgba(53,99,217,0.28);
+    transform: translateY(-2px);
+}
+
+.primary-button:active,
+.save-department-button:active {
+    transform: translateY(0);
+}
+
+.primary-button:disabled,
+.save-department-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.primary-button:focus-visible,
+.save-department-button:focus-visible {
+    outline: 3px solid rgba(53,99,217,0.25);
+    outline-offset: 3px;
+}
+
+.secondary-button,
+.reset-button,
+.cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+    padding: 0 21px;
+
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+.secondary-button:hover,
+.reset-button:hover,
+.cancel-button:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: #b9cbf0;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* =========================================================
+   6. DEPARTMENT MANAGEMENT PAGE
+========================================================= */
+
+.department-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.department-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 34px 38px;
+    margin-bottom: 30px;
+
+    background: linear-gradient(
+        115deg,
+        #101c36,
+        #1d3a70 65%,
+        #3563d9
+    );
+
+    color: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.section-label {
+    display: inline-block;
+    color: #a9c8ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 11px;
+}
+
+.department-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 9px;
+    letter-spacing: -0.8px;
+}
+
+.department-heading p {
+    color: #c8d8f5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.department-heading-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 19px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 32px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.department-section-heading,
+.department-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.department-section-heading h3,
+.department-results-header h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    color: var(--text-primary);
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.department-section-heading p,
+.department-results-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.department-filter-panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 210px;
+}
+
+.search-field {
+    flex: 1;
+}
+
+.filter-field label,
+.filter-group label {
+    font-size: 12px;
+    font-weight: 750;
+    color: #344563;
+}
+
+
+/* Search */
+
+.search-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8494ae;
+    font-size: 21px;
+    pointer-events: none;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px 0 44px;
+
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+
+    background: #f8faff;
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.search-input-wrapper input::placeholder {
+    color: #a0aec0;
+}
+
+.search-input-wrapper input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(53,99,217,0.10);
+}
+
+
+/* Dropdown */
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper::after {
+    content: "";
+    position: absolute;
+    right: 17px;
+    top: 18px;
+
+    width: 8px;
+    height: 8px;
+
+    border-right: 2px solid #64748b;
+    border-bottom: 2px solid #64748b;
+
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.select-wrapper select {
+    appearance: none;
+    width: 100%;
+    height: 48px;
+    padding: 0 42px 0 15px;
+
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+
+    background: #f8faff;
+    color: var(--text-primary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition);
+}
+
+.select-wrapper select:hover,
+.select-wrapper select:focus {
+    border-color: var(--primary);
+    background: white;
+}
+
+.select-wrapper select:focus {
+    box-shadow: 0 0 0 4px rgba(53,99,217,0.10);
+}
+
+.directory-label {
+    color: #167653;
+    background: #e7f7ef;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* Department Table */
+
+.department-table-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+    box-shadow: var(--shadow-sm);
+}
+
+.department-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.department-table thead th {
+    background: #f5f7fc;
+    color: #52627b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-align: left;
+    padding: 17px 16px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.department-table tbody td {
+    padding: 17px 16px;
+    font-size: 12px;
+    color: #53647d;
+    border-bottom: 1px solid #edf1f6;
+    white-space: nowrap;
+}
+
+.department-table tbody tr {
+    transition: var(--transition);
+}
+
+.department-table tbody tr:nth-child(even) {
+    background: #fcfdff;
+}
+
+.department-table tbody tr:hover {
+    background: #f1f6ff;
+}
+
+.department-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.department-table tbody td:first-child {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.department-table tbody td:nth-child(2) {
+    color: var(--text-primary);
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   7. STATUS BADGES
+========================================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 6px 12px;
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.status-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.active-status {
+    background: #e5f7ed;
+    color: #168052;
+}
+
+.inactive-status {
+    background: #fff0f1;
+    color: #c33c4c;
+}
+
+.graduated-status {
+    background: #eeedff;
+    color: #6055ad;
+}
+
+
+/* =========================================================
+   8. DEPARTMENT ACTION BUTTONS
+========================================================= */
+
+.department-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.department-actions button,
+.action-button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.action-view,
+.view-button {
+    background: #edf3ff;
+    color: #315fae;
+}
+
+.action-edit,
+.edit-button {
+    background: #e8f7f0;
+    color: #16805a;
+}
+
+.action-delete,
+.delete-button {
+    background: #fff0f1;
+    color: #c33c4c;
+}
+
+.action-view:hover,
+.view-button:hover {
+    background: #dce8ff;
+}
+
+.action-edit:hover,
+.edit-button:hover {
+    background: #d4f0e2;
+}
+
+.action-delete:hover,
+.delete-button:hover {
+    background: #ffdcdf;
+}
+
+.action-button:hover,
+.department-actions button:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   9. ADD DEPARTMENT BUTTON
+========================================================= */
+
+#add-department-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    min-height: 49px;
+    padding: 0 23px;
+
+    background: linear-gradient(
+        120deg,
+        #3563d9,
+        #4779e9
+    );
+
+    color: white;
+    border: 1px solid #3563d9;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(53,99,217,0.23);
+    transition: var(--transition);
+}
+
+#add-department-button::before {
+    content: "+";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    background: rgba(255,255,255,0.18);
+    border-radius: 6px;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+#add-department-button:hover {
+    background: linear-gradient(120deg, #254db5, #3563d9);
+    box-shadow: 0 9px 22px rgba(53,99,217,0.30);
+    transform: translateY(-2px);
+}
+
+#add-department-button:active {
+    transform: translateY(0);
+}
+
+#add-department-button:focus-visible {
+    outline: 3px solid rgba(53,99,217,0.25);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   10. DEPARTMENT REGISTRATION FORM
+========================================================= */
+
+.department-form-card,
+.department-detail-card {
+    max-width: 1100px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 38px 42px;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow-md);
+}
+
+.form-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 29px;
+}
+
+.form-heading-icon,
+.detail-icon {
+    width: 61px;
+    height: 61px;
+    flex-shrink: 0;
+
+    border-radius: 16px;
+    background: linear-gradient(135deg, #3563d9, #6590ec);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+    box-shadow: 0 7px 17px rgba(53,99,217,0.20);
+}
+
+.form-card-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.form-card-heading p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.form-divider {
+    height: 1px;
+    background: var(--border);
+    border: 0;
+    margin: 28px 0;
+}
+
+.form-section h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.section-description {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.professional-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 28px;
+}
+
+.professional-form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.professional-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.professional-form-group label {
+    color: #344563;
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.required-star {
+    color: #e34e68;
+}
+
+.professional-form-group input,
+.professional-form-group textarea {
+    width: 100%;
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    background: #f9fbfe;
+
+    padding: 13px 15px;
+
+    font-size: 13px;
+    color: var(--text-primary);
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.professional-form-group input {
+    height: 49px;
+}
+
+.professional-form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.professional-form-group input::placeholder,
+.professional-form-group textarea::placeholder {
+    color: #a1adbf;
+}
+
+.professional-form-group input:hover,
+.professional-form-group textarea:hover {
+    border-color: #a8badb;
+    background: white;
+}
+
+.professional-form-group input:focus,
+.professional-form-group textarea:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(53,99,217,0.10);
+}
+
+.professional-form-group small {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 7px;
+}
+
+
+/* =========================================================
+   11. STATUS TOGGLE
+========================================================= */
+
+.status-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: linear-gradient(
+        110deg,
+        #f0f5ff,
+        #f8faff
+    );
+
+    border: 1px solid #dce6fa;
+    border-left: 4px solid var(--primary);
+    border-radius: 13px;
+
+    padding: 23px 25px;
+}
+
+.status-section h3 {
+    font-size: 17px;
+    color: #203b70;
+}
+
+.status-section .section-description {
+    margin: 0;
+}
+
+.status-toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    cursor: pointer;
+    color: #254db5;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.status-toggle-wrapper input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.status-toggle-wrapper input:focus-visible + .custom-toggle {
+    outline: 3px solid rgba(53,99,217,0.25);
+    outline-offset: 3px;
+}
+
+.custom-toggle {
+    width: 49px;
+    height: 27px;
+    background: #b9c3d4;
+    border-radius: 30px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.custom-toggle::before {
+    content: "";
+    position: absolute;
+
+    height: 19px;
+    width: 19px;
+    left: 4px;
+    top: 4px;
+
+    background: white;
+    border-radius: 50%;
+    transition: var(--transition);
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.status-toggle-wrapper input:checked + .custom-toggle {
+    background: #16845c;
+}
+
+.status-toggle-wrapper input:checked + .custom-toggle::before {
+    transform: translateX(22px);
+}
+
+
+/* =========================================================
+   12. FORM ACTIONS AND MESSAGES
+========================================================= */
+
+.form-message,
+.message {
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.message {
+    margin: 0 0 17px;
+    background: #edf4ff;
+    color: #315fae;
+    border: 1px solid #d8e5ff;
+}
+
+.form-message.error {
+    background: #fff0f1;
+    color: #b42336;
+    border: 1px solid #f4cbd3;
+}
+
+.form-message.success {
+    background: #eaf8f1;
+    color: #16734f;
+    border: 1px solid #c5ead7;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 13px;
+
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    margin-top: 32px;
+}
+
+.cancel-button,
+.save-department-button {
+    min-height: 48px;
+}
+
+
+/* =========================================================
+   13. DEPARTMENT DETAILS
+========================================================= */
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.detail-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    color: var(--text-primary);
+    margin: 0 0 5px;
+}
+
+.detail-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin: 0;
+}
+
+.detail-header .status-badge {
+    margin-left: auto;
+}
+
+.detail-section-title {
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 800;
+    margin: 30px 0 22px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.detail-item {
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 19px;
+    min-width: 0;
+    transition: var(--transition);
+}
+
+.detail-item:hover {
+    border-color: #d1def5;
+    background: #f4f7ff;
+}
+
+.detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.detail-item label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 9px;
+}
+
+.detail-item p {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+
+/* =========================================================
+   14. STUDENT MANAGEMENT PAGE
+========================================================= */
+
+.filter-container {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr auto;
+    align-items: end;
+    gap: 17px;
+
+    padding: 24px;
+    margin-bottom: 27px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+
+    border: 1px solid var(--border-dark);
+    border-radius: 9px;
+
+    background: #f9fbfe;
+    color: var(--text-primary);
+
+    font-size: 12px;
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(53,99,217,0.10);
+}
+
+.table-container {
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.table-heading {
+    margin-bottom: 20px;
+}
+
+.table-heading h2 {
+    color: var(--text-primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.table-heading p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table thead {
+    background: #f5f7fc;
+}
+
+.data-table th {
+    padding: 16px 15px;
+    color: #52627b;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.65px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+    padding: 15px;
+    color: #445570;
+    font-size: 12px;
+    border-top: 1px solid #edf0f5;
+    white-space: nowrap;
+}
+
+.data-table tbody tr {
+    transition: var(--transition);
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #fcfdff;
+}
+
+.data-table tbody tr:hover {
+    background: #f1f6ff;
+}
+
+#student-message {
+    margin: 17px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   15. STUDENT REGISTRATION FORM
+========================================================= */
+
+.student-form-container {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    padding: 32px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-md);
+}
+
+.student-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.form-section {
+    padding: 25px;
+    background: #f9fbfe;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.form-section-heading {
+    margin-bottom: 23px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--text-primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.form-section-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.student-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+.student-form-grid .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.student-form-grid .form-group label {
+    color: #344563;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.student-form-grid input,
+.student-form-grid select,
+.student-form-grid textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--border-dark);
+    border-radius: 9px;
+
+    background: white;
+    color: var(--text-primary);
+
+    font-size: 13px;
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.student-form-grid input,
+.student-form-grid select {
+    min-height: 47px;
+}
+
+.student-form-grid textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.student-form-grid input:focus,
+.student-form-grid select:focus,
+.student-form-grid textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(53,99,217,0.10);
+}
+
+.student-form-grid input::placeholder,
+.student-form-grid textarea::placeholder {
+    color: #a1adbd;
+}
+
+.student-form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.student-form-actions button {
+    min-width: 145px;
+    min-height: 47px;
+}
+
+#student-form-message {
+    white-space: pre-line;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#student-form-message.error-message {
+    padding: 13px 16px;
+    color: #b42318;
+    background: #fff0ef;
+    border: 1px solid #ffd4d0;
+    border-radius: 9px;
+}
+
+#student-form-message.success-message {
+    padding: 13px 16px;
+    color: #13734d;
+    background: #e9f8f0;
+    border: 1px solid #c8ebd7;
+    border-radius: 9px;
+}
+
+#save-student-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   16. STUDENT PROFILE PAGE
+========================================================= */
+
+.student-profile-container {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    padding: 32px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-md);
+}
+
+.student-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+}
+
+.student-avatar {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+    background: linear-gradient(135deg, #3563d9, #6590ec);
+
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+
+    box-shadow: 0 7px 18px rgba(53,99,217,0.20);
+}
+
+.student-profile-title {
+    flex: 1;
+}
+
+.student-profile-title h2 {
+    margin: 0 0 7px;
+    color: var(--text-primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.student-profile-title p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.profile-section {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-section h3 {
+    margin: 0 0 21px;
+    color: #294d91;
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 32px;
+}
+
+.profile-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.profile-item span {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.profile-item strong {
+    color: #344563;
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.profile-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 24px;
+}
+
+.profile-actions button {
+    min-width: 155px;
+    min-height: 47px;
+}
+
+#student-detail-message {
+    margin-top: 15px;
+    color: #c0392b;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   17. DEPARTMENT FOOTER
+========================================================= */
+
+.department-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 22px;
+    padding: 15px 3px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   18. GLOBAL INTERACTION POLISH
+========================================================= */
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(53,99,217,0.25);
+    outline-offset: 3px;
+}
+
+::placeholder {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   19. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .department-filter-panel {
+        flex-wrap: wrap;
+    }
+
+    .search-field {
+        flex-basis: 100%;
+    }
+
+    .filter-field {
+        flex: 1;
+    }
+
+    .filter-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-actions {
+        grid-column: 1 / -1;
+    }
+
+    .page-content {
+        padding: 28px;
+    }
+}
+
+
+/* =========================================================
+   20. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 750px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .brand {
+        padding-bottom: 17px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 17px;
+    }
+
+    .sidebar-nav a {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .sidebar-nav a:hover {
+        transform: none;
+    }
+
+    .topbar {
+        min-height: 70px;
+        padding: 15px 20px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .page-content {
+        padding: 20px 17px;
+    }
+
+    .page-heading {
+        padding: 27px 23px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .page-heading::after {
+        right: -140px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .department-heading {
+        padding: 25px 21px;
+    }
+
+    .department-heading h2 {
+        font-size: 24px;
+    }
+
+    .department-heading-icon {
+        width: 53px;
+        height: 53px;
+        font-size: 25px;
+    }
+
+    .department-filter-panel {
+        padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filter-actions {
+        width: 100%;
+    }
+
+    .filter-actions button {
+        flex: 1;
+    }
+
+    .department-results-header {
+        align-items: flex-start;
+    }
+
+    .department-footer {
+        flex-direction: column;
+    }
+
+    .department-form-card,
+    .department-detail-card {
+        padding: 24px 19px;
+    }
+
+    .professional-form-grid {
+        grid-template-columns: 1fr;
+        gap: 21px;
+    }
+
+    .professional-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .status-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .save-department-button {
+        width: 100%;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-item.full-width {
+        grid-column: auto;
+    }
+
+    .detail-header {
+        flex-wrap: wrap;
+    }
+
+    .detail-header .status-badge {
+        margin-left: 0;
+    }
+
+    .filter-container {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .filter-actions {
+        grid-column: auto;
+    }
+
+    .table-container {
+        padding: 17px;
+    }
+
+    .student-form-container {
+        padding: 18px;
+    }
+
+    .form-section {
+        padding: 18px;
+    }
+
+    .student-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-form-grid .full-width {
+        grid-column: auto;
+    }
+
+    .student-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .student-form-actions button {
+        width: 100%;
+    }
+
+    .student-profile-container {
+        padding: 19px;
+    }
+
+    .student-profile-header {
+        flex-wrap: wrap;
+    }
+
+    .student-profile-title h2 {
+        font-size: 20px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-item.full-width {
+        grid-column: auto;
+    }
+
+    .profile-actions button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   21. SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .sidebar-nav a {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .brand h2 {
+        font-size: 20px;
+    }
+
+    .page-content {
+        padding: 15px 12px;
+    }
+
+    .department-heading {
+        padding: 22px 17px;
+    }
+
+    .department-heading h2 {
+        font-size: 21px;
+    }
+
+    .department-heading-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .form-card-heading {
+        gap: 12px;
+    }
+
+    .form-heading-icon,
+    .detail-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 22px;
+    }
+
+    .form-card-heading h2 {
+        font-size: 18px;
+    }
+
+    .student-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 23px;
+    }
+
+    .filter-actions {
+        flex-direction: column;
+    }
+
+    .filter-actions button {
+        width: 100%;
+    }
+}
+body {
+    background: red !important;
+}

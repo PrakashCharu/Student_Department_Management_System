@@ -1,0 +1,96 @@
+
+{% extends 'portal/base.html' %}
+{% load static %}
+
+{% block title %}Department Details{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="breadcrumb">Departments / Details</p>
+        <h1>Department Details</h1>
+        <p class="page-subtitle">View complete department information.</p>
+    </div>
+</div>
+
+<div class="department-detail-card">
+
+    <div class="detail-header">
+        <div class="detail-icon">🏢</div>
+        <div>
+            <h2 id="detail-department-name">Loading...</h2>
+            <p id="detail-department-code"></p>
+        </div>
+        <span id="detail-status" class="status-badge"></span>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <h3 class="detail-section-title">General Information</h3>
+
+    <div class="detail-grid">
+
+        <div class="detail-item">
+            <label>Department Name</label>
+            <p id="detail-name">-</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Department Code</label>
+            <p id="detail-code">-</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Head of Department</label>
+            <p id="detail-hod">-</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Official Email</label>
+            <p id="detail-email">-</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Contact Number</label>
+            <p id="detail-contact">-</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Established Date</label>
+            <p id="detail-established">-</p>
+        </div>
+
+        <div class="detail-item full-width">
+            <label>Description</label>
+            <p id="detail-description">-</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Total Students</label>
+            <p id="detail-students">0</p>
+        </div>
+
+    </div>
+
+    <div id="detail-message" class="form-message"></div>
+
+    <div class="form-actions">
+        <a href="/departments/" class="cancel-button">Back to Departments</a>
+        <button type="button" id="edit-detail-button" class="save-department-button">
+            Edit Department →
+        </button>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const API_BASE_URL = "{{ api_base_url|escapejs }}";
+    const DEPARTMENT_ID = "{{ department_id|escapejs }}";
+</script>
+<script src="{% static 'js/department_detail.js' %}"></script>
+{% endblock %}
+

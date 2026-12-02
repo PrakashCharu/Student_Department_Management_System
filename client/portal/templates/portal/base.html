@@ -1,0 +1,62 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Student Management System{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Student Portal</h2>
+                <p>Management System</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{% url 'dashboard' %}"
+                   class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'department-list' %}"
+                   class="{% if request.resolver_match.url_name == 'department-list' %}active{% endif %}">
+                    Departments
+                </a>
+
+                <a href="{% url 'student-list' %}"
+                   class="{% if request.resolver_match.url_name == 'student-list' %}active{% endif %}">
+                    Students
+                </a>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <h1>{% block page_heading %}Dashboard{% endblock %}</h1>
+                <span>Student & Department Management</span>
+            </header>
+
+            <main class="page-content">
+                {% block content %}{% endblock %}
+            </main>
+
+        </div>
+
+    </div>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
